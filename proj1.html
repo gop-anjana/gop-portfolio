@@ -29,10 +29,10 @@
     <div class="header__text-box row">
       <div class="header__text">
         <h1 class="heading-primary">
-          <span>13-Operation 8-bit ALU</span>
+          <span>Low Voltage Board</span>
         </h1>
-        <p>8-bit register transfer system in Verilog on an FPGA</p>
-        <a href="./index.html#work" class="btn btn--pink">Back to portfolio</a>
+        <p>2-Layer PCB built in KiCad, integrated into the Sun Gobbler</p>
+        <a href="./index.html#work" class="btn btn--pink">Github</a> <!--CHANGE TO PROPER LINK!! -->
       </div>
     </div>
   </header>
@@ -47,19 +47,12 @@
         <div class="about__content">
           <div class="about__text">
             <p>
-              This project (ECE 2544, Learning Experience C) builds on a function unit designed in an earlier
-              lab. I designed a register transfer system around four 8-bit registers, two operand buses,
-              one function unit and a shared input bus. The destination register is chosen with
-              SW[9:8], operand A and operand B are each selected from the registers using tri-state
-              buffers, and the result can be written back to a register or loaded from the input switches.
+              This project consists primarily of the PCB design, layout, and routing for the Low Voltage (LV) Board. 
+              The LV Board serves mainly as an indicator board for the lights and horn, also serving as a 12-volt
+              control board. At the heart of the board, an ESP32 reads driver inputs from the steering wheel and brake,
+              and communicates this information to the rest of the car via CAN bus, which enables the front, rear, canopy lights,
+              and horn to function as needed.
             </p>
-            <ul class="work__list">
-              <li>Verilog</li>
-              <li>Quartus Prime</li>
-              <li>Intel MAX 10 FPGA</li>
-              <li>K-Maps</li>
-              <li>Simulation</li>
-            </ul>
           </div>
           <div class="about__photo-container">
             <!-- Replace with your own exported figure -->
@@ -78,17 +71,13 @@
 
           <div class="work__box">
             <div class="work__text">
-              <h3>Arithmetic Circuit</h3>
+              <h3>Layout</h3>
               <p>
-                Handles ADD, subAB, subBA, negA, negB and MOVA with a single full adder. Planning tables
-                define what is fed to each adder input for every operation, and K-maps were used to derive
-                minimized SOP expressions for the mux select bits and carry-in.
+                An properly designed layout was key for efficent routing later down the road. The board was split up into roughly 6 different
+                areas. The Microcontroller was placed in the center, with the 3.3V devices to it's left. To it's right, the LED's, buttons, and
+                input filters were placed. In the middle section, the output components were placed, with a 12V strip running horizontal across
+                the board. Lastly, all of the connectors were placed at the bottom for ease of connecting and disconnecting. 
               </p>
-              <ul class="work__list">
-                <li>Planning tables</li>
-                <li>K-maps</li>
-                <li>SOP minimization</li>
-              </ul>
             </div>
             <div class="work__image-box">
               <img src="./images/alu-kmaps.png" class="work__image" alt="K-maps for the arithmetic circuit" />
@@ -97,11 +86,14 @@
 
           <div class="work__box">
             <div class="work__text">
-              <h3>Logic, NOT and Shift Blocks</h3>
+              <h3>Routing</h3>
               <p>
-                Operations are grouped into three blocks by logic type: AND/OR/NOR, NOTA/NOTB, and DIV4/MULTI16
-                (shifts). Keeping NOT operations in their own block lets them use a 2x1 mux instead of
-                enlarging the 4x1 mux in the logic block, which saves hardware.
+                Once the components were properly placed, the biggest challenge was to begin. Routing. Routing the board was a meticulous process
+                consisting of many variations and updates. Luckily, with the placed components, little adjustment had to be
+                made in the long-term, as the overall layout was sufficent. Minor tweaks were made to persrve the back ground plane
+                as much as possible. Following design rules, traces were kept to their minimum length, with no 90-degree angles
+                used. In areas where routing in the top plane was impossible, vias, and short traces on the back were used.
+                Lastly, for areas dealing with 12V, the trace width was increased to 0.9.
               </p>
               <ul class="work__list">
                 <li>Modular design</li>
@@ -115,15 +107,12 @@
 
           <div class="work__box">
             <div class="work__text">
-              <h3>Tri-State Operand Buses</h3>
+              <h3>Finishing Touches</h3>
               <p>
-                Operand A and operand B are driven onto their buses by 8-bit tri-state buffers instead of
-                multiplexers, since tri-state buffers need fewer transistors.
+                Once the board was 90% completed, the final touches had to be added. Refining traces, placing ground vias
+                along longer traces and corners, and silkscreen were all touched-up. The finale was adding the silk-screen on the back.
+                The back consists of a QR-code, linked to my linkedin, and a drawing of our previous car, the Sun Gobbler. 
               </p>
-              <ul class="work__list">
-                <li>Tri-state buffers</li>
-                <li>Bus design</li>
-              </ul>
             </div>
             <div class="work__image-box">
               <img src="./images/alu-tristate.png" class="work__image" alt="Tri-state buffer logic" />
@@ -138,15 +127,11 @@
 
     <section class="about" id="results">
       <div class="row">
-        <h2>Verification &amp; Analysis</h2>
+        <h2>Results</h2>
         <div class="about__content">
           <div class="about__text">
             <p>
-              Every operation was verified with annotated waveform simulations across many input
-              combinations. I also analyzed the design by hand: total transistor count came to 3,674 and the
-              longest path (through the arithmetic circuit) has a propagation delay of 2,650 ps.
-              A possible improvement is replacing the remaining muxes inside the function unit with
-              tri-state buffers to cut transistor count further.
+              The board is now completed, and currently being shipped to be soldered upcoming January. 
             </p>
             <a href="./index.html#work" class="btn">Back to portfolio</a>
           </div>
@@ -158,25 +143,14 @@
     </section>
   </main>
 
-  <!-- ***** Contact ***** -->
-
-  <section class="contact" id="contact">
-    <div class="row">
-      <h2>Get in Touch</h2>
-      <div class="contact__info">
-        <p>Questions about this project or want to chat? Feel free to reach out by email.</p>
-        <!-- Replace the email with yours -->
-        <a href="mailto:you@example.com" class="btn">you@example.com</a>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- ***** Footer ***** -->
 
   <footer role="contentinfo" class="footer">
     <div class="row">
       <p>
-        &copy; 2020 - Template designed &amp; developed by <a href="https://nisar.dev" class="link">Nisar</a>.
+        &copy; 2026 - Anjana Gopal
       </p>
     </div>
   </footer>
