@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" type="image/png" href="./images/favicon.png" />
+  <title>13-Operation 8-bit ALU | Anjana Gopal</title>
+  <meta name="description" content="8-bit register transfer system and 13-operation ALU built in Verilog on an FPGA." />
+  <meta name="keywords" content="Verilog, FPGA, ALU, Quartus, K-map, digital design" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+
+  <!-- ***** Header ***** -->
+
+  <header class="header" role="banner" id="top">
+    <div class="row">
+      <nav class="nav" role="navigation">
+        <ul class="nav__items">
+          <li class="nav__item"><a href="./index.html#work" class="nav__link">&larr; Projects</a></li>
+          <li class="nav__item"><a href="#overview" class="nav__link">Overview</a></li>
+          <li class="nav__item"><a href="#design" class="nav__link">Design</a></li>
+          <li class="nav__item"><a href="#results" class="nav__link">Results</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__text-box row">
+      <div class="header__text">
+        <h1 class="heading-primary">
+          <span>13-Operation 8-bit ALU</span>
+        </h1>
+        <p>8-bit register transfer system in Verilog on an FPGA</p>
+        <a href="./index.html#work" class="btn btn--pink">Back to portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main role="main">
+
+    <!-- ***** Overview ***** -->
+
+    <section class="about" id="overview">
+      <div class="row">
+        <h2>Overview</h2>
+        <div class="about__content">
+          <div class="about__text">
+            <p>
+              This project (ECE 2544, Learning Experience C) builds on a function unit designed in an earlier
+              lab. I designed a register transfer system around four 8-bit registers, two operand buses,
+              one function unit and a shared input bus. The destination register is chosen with
+              SW[9:8], operand A and operand B are each selected from the registers using tri-state
+              buffers, and the result can be written back to a register or loaded from the input switches.
+            </p>
+            <ul class="work__list">
+              <li>Verilog</li>
+              <li>Quartus Prime</li>
+              <li>Intel MAX 10 FPGA</li>
+              <li>K-Maps</li>
+              <li>Simulation</li>
+            </ul>
+          </div>
+          <div class="about__photo-container">
+            <!-- Replace with your own exported figure -->
+            <img class="about__photo" src="./images/project-3.png" alt="Register transfer system overview" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ***** Design ***** -->
+
+    <section class="work" id="design">
+      <div class="row">
+        <h2>Design</h2>
+        <div class="work__boxes">
+
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Arithmetic Circuit</h3>
+              <p>
+                Handles ADD, subAB, subBA, negA, negB and MOVA with a single full adder. Planning tables
+                define what is fed to each adder input for every operation, and K-maps were used to derive
+                minimized SOP expressions for the mux select bits and carry-in.
+              </p>
+              <ul class="work__list">
+                <li>Planning tables</li>
+                <li>K-maps</li>
+                <li>SOP minimization</li>
+              </ul>
+            </div>
+            <div class="work__image-box">
+              <img src="./images/alu-kmaps.png" class="work__image" alt="K-maps for the arithmetic circuit" />
+            </div>
+          </div>
+
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Logic, NOT and Shift Blocks</h3>
+              <p>
+                Operations are grouped into three blocks by logic type: AND/OR/NOR, NOTA/NOTB, and DIV4/MULTI16
+                (shifts). Keeping NOT operations in their own block lets them use a 2x1 mux instead of
+                enlarging the 4x1 mux in the logic block, which saves hardware.
+              </p>
+              <ul class="work__list">
+                <li>Modular design</li>
+                <li>Hardware trade-offs</li>
+              </ul>
+            </div>
+            <div class="work__image-box">
+              <img src="./images/alu-blocks.png" class="work__image" alt="Functional block organization" />
+            </div>
+          </div>
+
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Tri-State Operand Buses</h3>
+              <p>
+                Operand A and operand B are driven onto their buses by 8-bit tri-state buffers instead of
+                multiplexers, since tri-state buffers need fewer transistors.
+              </p>
+              <ul class="work__list">
+                <li>Tri-state buffers</li>
+                <li>Bus design</li>
+              </ul>
+            </div>
+            <div class="work__image-box">
+              <img src="./images/alu-tristate.png" class="work__image" alt="Tri-state buffer logic" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ***** Results ***** -->
+
+    <section class="about" id="results">
+      <div class="row">
+        <h2>Verification &amp; Analysis</h2>
+        <div class="about__content">
+          <div class="about__text">
+            <p>
+              Every operation was verified with annotated waveform simulations across many input
+              combinations. I also analyzed the design by hand: total transistor count came to 3,674 and the
+              longest path (through the arithmetic circuit) has a propagation delay of 2,650 ps.
+              A possible improvement is replacing the remaining muxes inside the function unit with
+              tri-state buffers to cut transistor count further.
+            </p>
+            <a href="./index.html#work" class="btn">Back to portfolio</a>
+          </div>
+          <div class="about__photo-container">
+            <img class="about__photo" src="./images/alu-waveform.png" alt="Annotated simulation waveform" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ***** Contact ***** -->
+
+  <section class="contact" id="contact">
+    <div class="row">
+      <h2>Get in Touch</h2>
+      <div class="contact__info">
+        <p>Questions about this project or want to chat? Feel free to reach out by email.</p>
+        <!-- Replace the email with yours -->
+        <a href="mailto:you@example.com" class="btn">you@example.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ***** Footer ***** -->
+
+  <footer role="contentinfo" class="footer">
+    <div class="row">
+      <p>
+        &copy; 2020 - Template designed &amp; developed by <a href="https://nisar.dev" class="link">Nisar</a>.
+      </p>
+    </div>
+  </footer>
+
+  <a href="#top" class="back-to-top" title="Back to Top">
+    <img src="./images/arrow-up.svg" alt="Back to Top" class="back-to-top__image"/>
+  </a>
+  <script src="./index.js"></script>
+</body>
+
+</html>
