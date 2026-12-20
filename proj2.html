@@ -29,10 +29,10 @@
     <div class="header__text-box row">
       <div class="header__text">
         <h1 class="heading-primary">
-          <span>13-Operation 8-bit ALU</span>
+          <span>Automotive Indicator Lights</span>
         </h1>
-        <p>8-bit register transfer system in Verilog on an FPGA</p>
-        <a href="./index.html#work" class="btn btn--pink">Back to portfolio</a>
+        <p>High-efficent indicator lights, integrated into the Sun Gobbler</p>
+        <a href="./index.html#work" class="btn btn--pink">Github</a>
       </div>
     </div>
   </header>
@@ -47,19 +47,10 @@
         <div class="about__content">
           <div class="about__text">
             <p>
-              This project (ECE 2544, Learning Experience C) builds on a function unit designed in an earlier
-              lab. I designed a register transfer system around four 8-bit registers, two operand buses,
-              one function unit and a shared input bus. The destination register is chosen with
-              SW[9:8], operand A and operand B are each selected from the registers using tri-state
-              buffers, and the result can be written back to a register or loaded from the input switches.
+              After narrowly passing our lights scrutineering in 2025 with off-the-shelf amazon ones, we set out to create
+              a brighter, more efficent set of lights. This project consists of two PCB's, with 6 diodes varying in series
+              and parallel configurations.
             </p>
-            <ul class="work__list">
-              <li>Verilog</li>
-              <li>Quartus Prime</li>
-              <li>Intel MAX 10 FPGA</li>
-              <li>K-Maps</li>
-              <li>Simulation</li>
-            </ul>
           </div>
           <div class="about__photo-container">
             <!-- Replace with your own exported figure -->
@@ -78,17 +69,16 @@
 
           <div class="work__box">
             <div class="work__text">
-              <h3>Arithmetic Circuit</h3>
+              <h3>Testing</h3>
               <p>
-                Handles ADD, subAB, subBA, negA, negB and MOVA with a single full adder. Planning tables
-                define what is fed to each adder input for every operation, and K-maps were used to derive
-                minimized SOP expressions for the mux select bits and carry-in.
-              </p>
-              <ul class="work__list">
-                <li>Planning tables</li>
-                <li>K-maps</li>
-                <li>SOP minimization</li>
-              </ul>
+                Through some research, we deemed the XLamp® XHP35.2 LEDs worthwhile to invest in, test, and
+                potentially use for competition. The testing for these lights consisted of soldering the lights
+                onto copper clad via hotplate reflow soldering. A stencil was made to properly align these SMD LEDs
+                onto the copper, ensuring that the non-conductive areas would not connect once the bismuth paste was
+                applied. Through testing and breadboard wiring, it was slightly unreliable to decide between three in series
+                and two in parallel, versus two in parallel and three in series. Thus, it was decided to create two PCB's consisting
+                of the separate configurations.
+              </p>  
             </div>
             <div class="work__image-box">
               <img src="./images/alu-kmaps.png" class="work__image" alt="K-maps for the arithmetic circuit" />
@@ -97,16 +87,13 @@
 
           <div class="work__box">
             <div class="work__text">
-              <h3>Logic, NOT and Shift Blocks</h3>
+              <h3>PCB Design</h3>
               <p>
-                Operations are grouped into three blocks by logic type: AND/OR/NOR, NOTA/NOTB, and DIV4/MULTI16
-                (shifts). Keeping NOT operations in their own block lets them use a 2x1 mux instead of
-                enlarging the 4x1 mux in the logic block, which saves hardware.
-              </p>
-              <ul class="work__list">
-                <li>Modular design</li>
-                <li>Hardware trade-offs</li>
-              </ul>
+                Creating the PCBs consistented firstly of the schematic, in which the two layouts were created, with the option
+                of adding a resistor if needed. The routing of the PCBs was simple was the placement of the LEDs was confirmed.
+                Strategic placement of thermal vias were needed for longer traces and areas alongside the LED pads to aid in heat
+                reduction, to aid in soldering later down the road.
+              </p>  
             </div>
             <div class="work__image-box">
               <img src="./images/alu-blocks.png" class="work__image" alt="Functional block organization" />
@@ -115,15 +102,14 @@
 
           <div class="work__box">
             <div class="work__text">
-              <h3>Tri-State Operand Buses</h3>
+              <h3>Soldering</h3>
               <p>
-                Operand A and operand B are driven onto their buses by 8-bit tri-state buffers instead of
-                multiplexers, since tri-state buffers need fewer transistors.
+                Once the PCBs were made and delivered, they were soldered using a similar technique when researching the LEDs.
+                A sliver of bismuth paste was applied onto the boards, and the LEDs were gently placed on top. Then, the hotplate
+                was heated up to the lowest temperature able to melt the paste. Once that was achieved, the boards were placed onto the
+                plate, and monitered for any solder balls. Once the paste was melted, for roughly 10-15 seconds, the boards were removed and soon
+                tested to see if the soldering was done successfully. 
               </p>
-              <ul class="work__list">
-                <li>Tri-state buffers</li>
-                <li>Bus design</li>
-              </ul>
             </div>
             <div class="work__image-box">
               <img src="./images/alu-tristate.png" class="work__image" alt="Tri-state buffer logic" />
@@ -138,15 +124,13 @@
 
     <section class="about" id="results">
       <div class="row">
-        <h2>Verification &amp; Analysis</h2>
+        <h2>Results &amp; Analysis</h2>
         <div class="about__content">
           <div class="about__text">
             <p>
-              Every operation was verified with annotated waveform simulations across many input
-              combinations. I also analyzed the design by hand: total transistor count came to 3,674 and the
-              longest path (through the arithmetic circuit) has a propagation delay of 2,650 ps.
-              A possible improvement is replacing the remaining muxes inside the function unit with
-              tri-state buffers to cut transistor count further.
+              These boards were placed onto the car at competition, and afforded us an easy scrutineering pass. Luckily, we faced no
+              major difficulties with these boards, as they did not burn out; however, we due to the lack of enclosure due to time, the boards
+              were later coated in conformal coating to protect them from the environment. 
             </p>
             <a href="./index.html#work" class="btn">Back to portfolio</a>
           </div>
@@ -158,25 +142,12 @@
     </section>
   </main>
 
-  <!-- ***** Contact ***** -->
-
-  <section class="contact" id="contact">
-    <div class="row">
-      <h2>Get in Touch</h2>
-      <div class="contact__info">
-        <p>Questions about this project or want to chat? Feel free to reach out by email.</p>
-        <!-- Replace the email with yours -->
-        <a href="mailto:you@example.com" class="btn">you@example.com</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ***** Footer ***** -->
+  
 
   <footer role="contentinfo" class="footer">
     <div class="row">
       <p>
-        &copy; 2020 - Template designed &amp; developed by <a href="https://nisar.dev" class="link">Nisar</a>.
+        &copy; 2026 - Anjana Gopal
       </p>
     </div>
   </footer>
